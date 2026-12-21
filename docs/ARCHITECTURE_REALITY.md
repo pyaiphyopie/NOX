@@ -1,7 +1,7 @@
 # NOX Architecture Reality
 
 **Status:** CURRENT LAW (living)  
-**Last verified:** 2026-10-31 Asia/Rangoon  
+**Last verified:** 2026-12-22 Asia/Rangoon  
 **Scope:** What exists on `main` today — not product aspiration.
 
 Copyright in this work and related NOX materials is held personally by **Pyai Phyo Pie / ပြည့်ဖြိုးပိုင်**. Do not list trading names as the copyright holder.
@@ -13,7 +13,7 @@ Copyright in this work and related NOX materials is held personally by **Pyai Ph
 | ADR | Title | Role |
 |-----|-------|------|
 | [ADR-001](adr/ADR-001-modular-monolith.md) | Modular Monolith | Current structure law: NestJS domain modules under `backend/api`. No new microservice tree. |
-| [ADR-004](adr/ADR-004-payments-adapter.md) | Payments adapter | Payments live in the monolith; thin adapters; Postgres is source of truth. Spec: [ADR-004-payments-adapter-spec.md](adr/ADR-004-payments-adapter-spec.md). |
+| [ADR-004](adr/ADR-004-payments-adapter.md) | Payments adapter | Payments live in the monolith; thin adapters; Postgres is source of truth. |
 
 If an ADR and this page disagree on *intent*, update the ADR. If they disagree on *what is on disk*, update this page.
 
@@ -37,13 +37,11 @@ Local root PDF/DOCX copies are untracked (`gitignore` `/*.pdf` `/*.docx`); Googl
 NOX/                          # Turborepo + pnpm
 ├── backend/
 │   ├── api/                  # NestJS modular monolith — AppModule = PaymentsModule only
-│   └── auth-service/         # Nest bootstrap stub — imports modules that are not on disk
+│   └── auth-service/         # Nest bootstrap stub — module dirs are empty placeholders (#40)
 ├── packages/
-│   ├── design-tokens/
 │   └── shared-types/
 ├── infrastructure/
 │   ├── docker/               # Redis only (docker-compose)
-│   ├── github-actions/
 │   └── supabase/migrations/
 ├── flutter_blueprint/        # Melos Flutter scaffold — not in pnpm workspace
 └── docs/
@@ -67,7 +65,7 @@ NOX/                          # Turborepo + pnpm
 | Flutter consumer | **PARTIAL** | `flutter_blueprint/` Melos scaffold only; PHASE_1 still cites missing `apps/mobile-app` |
 | Dashboards (organizer / venue / admin) | **MISSING** | No dashboard apps in NOX; `nox_0.2` is a separate consumer mock, not those surfaces |
 | API / gateway | **CHANGED** | NestJS `backend/api` exists; `AppModule` imports PaymentsModule only — not a multi-service gateway |
-| Auth | **PARTIAL** | `backend/auth-service` has `main.ts` + `app.module.ts` importing `./modules/auth` and `./modules/users`, but those directories are **not on disk** |
+| Auth | **PARTIAL** | `backend/auth-service` has `main.ts` + `app.module.ts` importing `./modules/auth` and `./modules/users`, and those modules are **empty placeholders** restored by #40 (the service boots, but no auth endpoints exist) |
 | Payments | **PARTIAL** | ADR-004 adapters: `fake`, `wavepay`, `kbzpay` under `backend/api/src/payments/adapters/`; default `PAYMENTS_MODE=fake` |
 | Tickets / QR | **MISSING** | No ticket/QR/check-in service or encrypted-payload flow in tree |
 | Notifications (FCM) | **MISSING** | No FCM / notification module in product code |
@@ -84,7 +82,7 @@ Status key: **MATCH** = aligned with May intent and present · **PARTIAL** = dir
 
 1. Live architecture is a **modular monolith**, not the May microservice list (api-gateway, auth, payment, notification, analytics, ticket as separate deployables).
 2. **`apps/` is gone** (#34). README / PHASE_1 diagrams that still show `apps/*` are stale relative to disk.
-3. **Auth-service does not currently run as checked in** — module imports have no corresponding source directories.
+3. **Auth-service boots but implements no auth** — its module imports resolve to empty placeholder modules restored by #40.
 4. **Payments are adapter-shaped and fake-by-default**; production must not use `PAYMENTS_MODE=fake` (ADR-004).
 5. Do **not** schedule microservices or K8s / Terraform until Jake signs this page (merge of the PR that introduced it counts as sign-off) and the build order below has a signed successor plan.
 

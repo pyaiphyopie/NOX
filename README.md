@@ -21,13 +21,12 @@ nox-platform/
 │   └── shared-types/        # domain + 0X Alpha job/evidence (ADR-002)
 ├── infrastructure/
 │   ├── supabase/migrations/ # Production schema + RLS
-│   ├── docker/
-│   └── github-actions/      # reference copy; live CI is .github/workflows/
+│   └── docker/
 └── docs/
     └── adr/
 ```
 
-**Planned / not present yet:** organizer, venue, and admin dashboards; QR scanner app; `packages/shared-utils`, `packages/ui-kit`. Design-tokens stub is not part of the tree (removal tracked separately).
+**Planned / not present yet:** organizer, venue, and admin dashboards; QR scanner app; `packages/shared-utils`, `packages/ui-kit`.
 
 ## Design System
 
