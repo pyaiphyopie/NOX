@@ -15,10 +15,10 @@
 | Supabase schema + RLS | ✅ | `infrastructure/supabase/migrations` |
 | Auth Service (NestJS) | ✅ | `backend/auth-service` |
 | Flutter consumer foundation | ✅ | `flutter_blueprint/` |
-| CI (live workflows) | ✅ | `.github/workflows/` (`infrastructure/github-actions/` is a stale reference copy) |
-| Docker (auth) | ✅ | `infrastructure/docker` |
+| CI (live workflows) | ✅ | `.github/workflows/` |
+| Docker (Redis) | ✅ | `infrastructure/docker` |
 
-**Not present (do not claim):** `apps/mobile-app`, organizer/venue/admin dashboards, `packages/design-tokens` (empty stub; removal tracked separately), `packages/shared-utils`, `packages/ui-kit`.
+**Not present (do not claim):** `apps/mobile-app`, organizer/venue/admin dashboards, `packages/design-tokens`, `packages/shared-utils`, `packages/ui-kit`.
 
 ## Auth Flow Implemented
 

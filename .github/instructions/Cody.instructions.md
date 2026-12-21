@@ -181,27 +181,16 @@ Do NOT scaffold a new NestJS app for auth, events, tickets, payments, or notific
 
 nox-platform/
 
-apps/
-  mobile-app
-  organizer-dashboard
-  venue-dashboard
-  admin-panel
-  qr-scanner
-
 backend/
   api/                 # modular monolith — all domain modules live here
   auth-service/        # legacy scaffold; migrate into backend/api; do not grow
 
 packages/
-  ui-kit
-  design-tokens
   shared-types         # domain types + 0X Alpha job/evidence contracts (ADR-002)
-  shared-utils
 
 infrastructure/
   docker
   supabase/migrations
-  github-actions
 
 docs/
   adr/
